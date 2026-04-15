@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Claridad y precisión en gráficos corporativos</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --ok: #047857;
+      --warn: #b45309;
+      --bad: #b91c1c;
+      --line: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header, main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+    h1 { margin-bottom: 0.4rem; }
+    .lead { color: var(--muted); margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .controls h2, .panel h2 { margin-top: 0; font-size: 1.1rem; }
+    fieldset {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin: 0 0 0.8rem 0;
+      padding: 0.7rem;
+    }
+    legend {
+      padding: 0 0.3rem;
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.45rem 0;
+      font-size: 0.94rem;
+    }
+    input[type="range"], select { width: 55%; }
+    .value-chip {
+      min-width: 2.7rem;
+      text-align: center;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      padding: 0.1rem 0.45rem;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .metric {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .metric.good { background: #d1fae5; color: var(--ok); }
+    .metric.medium { background: #fef3c7; color: var(--warn); }
+    .metric.bad { background: #fee2e2; color: var(--bad); }
+    .tips ul { margin: 0.4rem 0 0.2rem 1rem; padding: 0; }
+    .tips li { margin: 0.3rem 0; }
+    .small { color: var(--muted); font-size: 0.88rem; }
+    footer { max-width: 1200px; margin: 0 auto; padding: 0 1rem 1rem; color: var(--muted); }
+    code { background: #eef2ff; border-radius: 4px; padding: 0.1rem 0.3rem; }
+    @media (max-width: 930px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>¿Cómo mejorar la claridad y precisión en gráficos de informes corporativos?</h1>
+    <p class="lead">
+      Simulador para estudiantes de Máster en Inteligencia de Negocio.
+      Cambia decisiones de diseño y observa cómo afectan a la interpretación ejecutiva.
+    </p>
+  </header>
+
+  <main class="grid">
+    <aside class="card controls">
+      <h2>Panel de decisiones de diseño</h2>
+      <p class="small">Experimenta con estas opciones y revisa la “puntuación de claridad” de cada gráfico.</p>
+
+      <fieldset>
+        <legend>Gráfico de barras: Comparación entre áreas</legend>
+        <label>
+          Iniciar eje Y en cero
+          <input type="checkbox" id="bars-zero" checked />
+        </label>
+        <label>
+          Ordenar de mayor a menor
+          <input type="checkbox" id="bars-sort" checked />
+        </label>
+        <label>
+          Mostrar etiquetas de valores
+          <input type="checkbox" id="bars-labels" checked />
+        </label>
+        <label>
+          Intensidad de rejilla
+          <input type="range" id="bars-grid" min="0" max="100" value="45" />
+          <span id="bars-grid-value" class="value-chip">45%</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Gráfico temporal: Tendencia mensual</legend>
+        <label>
+          Escala del eje Y
+          <select id="line-scale">
+            <option value="tight">Ajustada al rango</option>
+            <option value="baseline" selected>Con línea base (0)</option>
+          </select>
+        </label>
+        <label>
+          Resaltar último dato
+          <input type="checkbox" id="line-highlight" checked />
+        </label>
+        <label>
+          Color apto para daltónicos
+          <input type="checkbox" id="line-colorblind" checked />
+        </label>
+        <label>
+          Ruido visual (decoración)
+          <input type="range" id="line-noise" min="0" max="100" value="15" />
+          <span id="line-noise-value" class="value-chip">15%</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Escenario de negocio</legend>
+        <label>
+          Diferencia real entre áreas
+          <input type="range" id="scenario-gap" min="4" max="35" value="14" />
+          <span id="scenario-gap-value" class="value-chip">14 pts</span>
+        </label>
+        <label>
+          Volatilidad mensual
+          <input type="range" id="scenario-vol" min="2" max="18" value="7" />
+          <span id="scenario-vol-value" class="value-chip">7</span>
+        </label>
+      </fieldset>
+    </aside>
+
+    <section class="panel">
+      <div class="two-cols">
+        <article class="card chart-wrap">
+          <h2>1) Comparación de desempeño por área</h2>
+          <p class="small">
+            Objetivo: comparar niveles de rendimiento trimestral entre departamentos.
+            Riesgo típico: exagerar diferencias por truncado del eje o exceso de diseño.
+          </p>
+          <svg id="bars-svg" viewBox="0 0 560 360" aria-label="Gráfico de barras interactivo"></svg>
+          <div id="bars-score" class="metric"></div>
+        </article>
+
+        <article class="card chart-wrap">
+          <h2>2) Evolución mensual de ventas (M€)</h2>
+          <p class="small">
+            Objetivo: comunicar tendencia y estabilidad. Riesgo típico: confundir variación normal
+            con cambio estructural por una escala inadecuada.
+          </p>
+          <svg id="line-svg" viewBox="0 0 560 360" aria-label="Gráfico de línea interactivo"></svg>
+          <div id="line-score" class="metric"></div>
+        </article>
+      </div>
+
+      <article class="card tips" style="margin-top:1rem;">
+        <h2>Conceptos clave para informes corporativos</h2>
+        <ul>
+          <li><strong>Proporcionalidad visual:</strong> el tamaño de las marcas debe reflejar los datos sin distorsión.</li>
+          <li><strong>Contexto:</strong> títulos, unidades y ejes son parte del mensaje de negocio, no decoración.</li>
+          <li><strong>Carga cognitiva:</strong> elimina adornos que no aportan decisión (3D, fondos, sombras intensas).</li>
+          <li><strong>Comparabilidad:</strong> ordenar categorías y usar referencias estables acelera el análisis ejecutivo.</li>
+          <li><strong>Accesibilidad:</strong> colores y etiquetas legibles para distintos perfiles de usuarios.</li>
+        </ul>
+        <p class="small">
+          Sugerencia didáctica: pide al alumno reproducir una “mala práctica” y luego corregirla,
+          justificando qué riesgo de decisión evitó.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Recurso interactivo de Fundamentos de Visualización para análisis de datos.
+    Archivo: <code>claridad-precision-graficos-corporativos.html</code>
+  </footer>
+
+  <script>
+    const barsSvg = document.getElementById("bars-svg");
+    const lineSvg = document.getElementById("line-svg");
+
+    const controls = {
+      barsZero: document.getElementById("bars-zero"),
+      barsSort: document.getElementById("bars-sort"),
+      barsLabels: document.getElementById("bars-labels"),
+      barsGrid: document.getElementById("bars-grid"),
+      lineScale: document.getElementById("line-scale"),
+      lineHighlight: document.getElementById("line-highlight"),
+      lineColorblind: document.getElementById("line-colorblind"),
+      lineNoise: document.getElementById("line-noise"),
+      scenarioGap: document.getElementById("scenario-gap"),
+      scenarioVol: document.getElementById("scenario-vol")
+    };
+
+    const valueTags = {
+      barsGrid: document.getElementById("bars-grid-value"),
+      lineNoise: document.getElementById("line-noise-value"),
+      scenarioGap: document.getElementById("scenario-gap-value"),
+      scenarioVol: document.getElementById("scenario-vol-value")
+    };
+
+    const barsScoreEl = document.getElementById("bars-score");
+    const lineScoreEl = document.getElementById("line-score");
+
+    function h(tag, attrs = {}, text = "") {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function renderBars() {
+      barsSvg.innerHTML = "";
+      const labels = ["Finanzas", "Operaciones", "Marketing", "RRHH", "IT"];
+      const gap = Number(controls.scenarioGap.value);
+      const values = [70 + gap, 70 + Math.round(gap * 0.6), 70, 70 - Math.round(gap * 0.45), 70 - gap];
+
+      let pairs = labels.map((label, i) => ({ label, value: values[i] }));
+      if (controls.barsSort.checked) pairs = pairs.sort((a, b) => b.value - a.value);
+
+      const m = { top: 28, right: 16, bottom: 54, left: 54 };
+      const W = 560, H = 360;
+      const w = W - m.left - m.right, hgt = H - m.top - m.bottom;
+      const minVal = controls.barsZero.checked ? 0 : Math.min(...values) - 6;
+      const maxVal = Math.max(...values) + 4;
+      const gridStrength = Number(controls.barsGrid.value) / 100;
+      const gridColor = `rgba(107,114,128,${(0.08 + gridStrength * 0.32).toFixed(2)})`;
+
+      const toY = (v) => m.top + hgt - ((v - minVal) / (maxVal - minVal)) * hgt;
+      const barW = w / pairs.length * 0.65;
+      const step = w / pairs.length;
+
+      const title = h("text", { x: 16, y: 18, "font-size": 13, fill: "#334155", "font-weight": "600" }, "Rendimiento trimestral (%)");
+      barsSvg.appendChild(title);
+
+      for (let t = 0; t <= 5; t++) {
+        const v = minVal + (t / 5) * (maxVal - minVal);
+        const y = toY(v);
+        barsSvg.appendChild(h("line", { x1: m.left, y1: y, x2: W - m.right, y2: y, stroke: gridColor, "stroke-width": 1 }));
+        barsSvg.appendChild(h("text", {
+          x: m.left - 8, y: y + 4, "font-size": 11, "text-anchor": "end", fill: "#475569"
+        }, Math.round(v).toString()));
+      }
+
+      pairs.forEach((d, i) => {
+        const x = m.left + i * step + (step - barW) / 2;
+        const y = toY(d.value);
+        const baseY = toY(minVal);
+        barsSvg.appendChild(h("rect", {
+          x, y, width: barW, height: Math.max(1, baseY - y),
+          fill: "#3b82f6", opacity: "0.9", rx: "4"
+        }));
+        barsSvg.appendChild(h("text", {
+          x: x + barW / 2, y: H - 26, "font-size": 11, "text-anchor": "middle", fill: "#334155"
+        }, d.label));
+        if (controls.barsLabels.checked) {
+          barsSvg.appendChild(h("text", {
+            x: x + barW / 2, y: y - 6, "font-size": 11, "text-anchor": "middle", fill: "#1e3a8a", "font-weight": "600"
+          }, `${d.value}%`));
+        }
+      });
+
+      barsSvg.appendChild(h("line", { x1: m.left, y1: m.top + hgt, x2: W - m.right, y2: m.top + hgt, stroke: "#6b7280" }));
+      barsSvg.appendChild(h("line", { x1: m.left, y1: m.top, x2: m.left, y2: m.top + hgt, stroke: "#6b7280" }));
+
+      let score = 100;
+      if (!controls.barsZero.checked) score -= 30;
+      if (!controls.barsSort.checked) score -= 14;
+      if (!controls.barsLabels.checked) score -= 10;
+      if (gridStrength > 0.75) score -= 8;
+      score = Math.max(0, score);
+      setScore(barsScoreEl, score, "Claridad gráfico de barras");
+    }
+
+    function renderLine() {
+      lineSvg.innerHTML = "";
+      const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const base = [42, 44, 45, 47, 46, 48, 50, 49, 51, 52, 53, 54];
+      const vol = Number(controls.scenarioVol.value);
+      const series = base.map((v, i) => v + Math.round(Math.sin(i * 1.1) * vol * 0.35) + (i % 4 === 0 ? Math.round(vol * 0.18) : 0));
+      const noise = Number(controls.lineNoise.value) / 100;
+
+      const m = { top: 28, right: 16, bottom: 52, left: 50 };
+      const W = 560, H = 360;
+      const w = W - m.left - m.right, hgt = H - m.top - m.bottom;
+      const minData = Math.min(...series), maxData = Math.max(...series);
+      const yMin = controls.lineScale.value === "baseline" ? 0 : minData - 3;
+      const yMax = maxData + 3;
+
+      const toX = (i) => m.left + (i / (series.length - 1)) * w;
+      const toY = (v) => m.top + hgt - ((v - yMin) / (yMax - yMin)) * hgt;
+      const lineColor = controls.lineColorblind.checked ? "#0072B2" : "#D61F69";
+
+      for (let t = 0; t <= 5; t++) {
+        const v = yMin + (t / 5) * (yMax - yMin);
+        const y = toY(v);
+        lineSvg.appendChild(h("line", {
+          x1: m.left, y1: y, x2: W - m.right, y2: y,
+          stroke: `rgba(100,116,139,${(0.12 + noise * 0.55).toFixed(2)})`, "stroke-width": 1
+        }));
+        lineSvg.appendChild(h("text", {
+          x: m.left - 8, y: y + 4, "font-size": 11, "text-anchor": "end", fill: "#475569"
+        }, v.toFixed(0)));
+      }
+
+      const pathData = series.map((v, i) => `${i === 0 ? "M" : "L"} ${toX(i).toFixed(2)} ${toY(v).toFixed(2)}`).join(" ");
+      lineSvg.appendChild(h("path", {
+        d: pathData, fill: "none", stroke: lineColor, "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round"
+      }));
+
+      series.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        lineSvg.appendChild(h("circle", { cx: x, cy: y, r: 3.2, fill: lineColor }));
+        if (i % 2 === 0) {
+          lineSvg.appendChild(h("text", {
+            x, y: H - 24, "font-size": 10, "text-anchor": "middle", fill: "#334155"
+          }, months[i]));
+        }
+      });
+
+      if (controls.lineHighlight.checked) {
+        const lx = toX(series.length - 1);
+        const ly = toY(series[series.length - 1]);
+        lineSvg.appendChild(h("circle", { cx: lx, cy: ly, r: 7, fill: "none", stroke: "#f59e0b", "stroke-width": 2.4 }));
+        lineSvg.appendChild(h("text", {
+          x: lx - 8, y: ly - 11, "font-size": 11, "text-anchor": "end", fill: "#92400e", "font-weight": "600"
+        }, `Último: ${series[series.length - 1]} M€`));
+      }
+
+      lineSvg.appendChild(h("line", { x1: m.left, y1: m.top + hgt, x2: W - m.right, y2: m.top + hgt, stroke: "#6b7280" }));
+      lineSvg.appendChild(h("line", { x1: m.left, y1: m.top, x2: m.left, y2: m.top + hgt, stroke: "#6b7280" }));
+      lineSvg.appendChild(h("text", { x: 16, y: 18, "font-size": 13, fill: "#334155", "font-weight": "600" }, "Ventas mensuales (M€)"));
+
+      if (noise > 0.35) {
+        for (let i = 0; i < 34; i++) {
+          const x = m.left + Math.random() * w;
+          const y = m.top + Math.random() * hgt;
+          const r = 0.4 + Math.random() * 1.3;
+          lineSvg.appendChild(h("circle", { cx: x, cy: y, r, fill: "rgba(148,163,184,0.35)" }));
+        }
+      }
+
+      let score = 100;
+      if (controls.lineScale.value === "tight") score -= 24;
+      if (!controls.lineHighlight.checked) score -= 8;
+      if (!controls.lineColorblind.checked) score -= 10;
+      if (noise > 0.45) score -= 20;
+      else if (noise > 0.25) score -= 8;
+      score = Math.max(0, score);
+      setScore(lineScoreEl, score, "Claridad gráfico temporal");
+    }
+
+    function setScore(el, score, title) {
+      const quality = score >= 80 ? "good" : score >= 55 ? "medium" : "bad";
+      const msg = score >= 80
+        ? "apto para toma de decisiones"
+        : score >= 55
+        ? "mejorable, revisar diseño"
+        : "alto riesgo de interpretación";
+      el.className = `metric ${quality}`;
+      el.textContent = `${title}: ${score}/100 — ${msg}`;
+    }
+
+    function refresh() {
+      valueTags.barsGrid.textContent = `${controls.barsGrid.value}%`;
+      valueTags.lineNoise.textContent = `${controls.lineNoise.value}%`;
+      valueTags.scenarioGap.textContent = `${controls.scenarioGap.value} pts`;
+      valueTags.scenarioVol.textContent = controls.scenarioVol.value;
+      renderBars();
+      renderLine();
+    }
+
+    Object.values(controls).forEach((node) => node.addEventListener("input", refresh));
+    refresh();
+  </script>
+</body>
+</html>
